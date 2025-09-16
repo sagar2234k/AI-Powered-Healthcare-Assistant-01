@@ -1,0 +1,37 @@
+{
+  "name": "AI Healthcare Assistant",
+  "description": "AI-powered healthcare assistant for busy students and professionals",
+  "repository": "https://github.com/yourusername/ai-healthcare-assistant",
+  "logo": "https://cdn.jsdelivr.net/gh/yourusername/ai-healthcare-assistant/static/images/logo.png",
+  "keywords": [
+    "python",
+    "flask",
+    "healthcare",
+    "ai",
+    "wellness"
+  ],
+  "env": {
+    "SECRET_KEY": {
+      "description": "A secret key for verifying the integrity of signed cookies.",
+      "generator": "secret"
+    },
+    "OPENAI_API_KEY": {
+      "description": "OpenAI API key for AI chat functionality (optional)",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "free"
+    }
+  },
+  "addons": [
+    "heroku-postgresql:hobby-dev"
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ]
+}

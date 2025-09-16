@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - AI Healthcare Assistant{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">👤 Your Health Profile</h2>
+        </div>
+        
+        <form id="profileForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" class="form-input" 
+                           value="{{ user.username }}" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" class="form-input" 
+                           value="{{ user.email }}" readonly>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="age" class="form-label">Age</label>
+                    <input type="number" id="age" name="age" class="form-input" 
+                           value="{{ user.age or '' }}" placeholder="25">
+                </div>
+                
+                <div class="form-group">
+                    <label for="weight" class="form-label">Weight (kg)</label>
+                    <input type="number" id="weight" name="weight" class="form-input" 
+                           step="0.1" value="{{ user.weight or '' }}" placeholder="70">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="height" class="form-label">Height (cm)</label>
+                    <input type="number" id="height" name="height" class="form-input" 
+                           value="{{ user.height or '' }}" placeholder="175">
+                </div>
+                
+                <div class="form-group">
+                    <label for="activity_level" class="form-label">Activity Level</label>
+                    <select id="activity_level" name="activity_level" class="form-input">
+                        <option value="sedentary" {% if user.activity_level == 'sedentary' %}selected{% endif %}>Sedentary</option>
+                        <option value="light" {% if user.activity_level == 'light' %}selected{% endif %}>Light Activity</option>
+                        <option value="moderate" {% if user.activity_level == 'moderate' %}selected{% endif %}>Moderate Activity</option>
+                        <option value="active" {% if user.activity_level == 'active' %}selected{% endif %}>Very Active</option>
+                        <option value="extra" {% if user.activity_level == 'extra' %}selected{% endif %}>Extra Active</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">📊 Health Statistics</h3>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="metric-card">
+                <div class="metric-value">
+                    {% if user.weight and user.height %}
+                        {{ "%.1f"|format((user.weight / ((user.height/100) ** 2))) }}
+                    {% else %}
+                        --
+                    {% endif %}
+                </div>
+                <div class="metric-label">BMI</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-value">{{ user.created_at.strftime('%b %Y') }}</div>
+                <div class="metric-label">Member Since</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-value">
+                    {% if user.weight and user.height and user.age %}
+                        {% set bmr = (88.362 + (13.397 * user.weight) + (4.799 * user.height) - (5.677 * user.age)) if user.weight else 0 %}
+                        {{ "%.0f"|format(bmr) }}
+                    {% else %}
+                        --
+                    {% endif %}
+                </div>
+                <div class="metric-label">Daily Calories (BMR)</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-value">{{ user.activity_level|title }}</div>
+                <div class="metric-label">Activity Level</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
